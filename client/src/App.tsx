@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Outlet } from '@tanstack/react-router';
+import { SocketProvider } from './context/SocketProvider';
 
 function App() {
   const [message, setMessage] = useState('Loading server response...');
@@ -11,10 +13,13 @@ function App() {
   }, []);
 
   return (
+    <SocketProvider>
     <main>
-      <h1>React + Express Monolith Template</h1>
-      <p>{message}</p>
+      {/* <h1>Hello World</h1>
+      <p>{message}</p> */}
+      <Outlet/>
     </main>
+    </SocketProvider>
   );
 }
 
