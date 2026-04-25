@@ -1,30 +1,56 @@
-# Monolith Boilerplate (Client + Server)
+# WebRTC Video Calling App
 
-Simple starter template with separate folders:
+Real-time 1:1 video calling project built with a monolith-style workspace:
 
 - `client`: React + TypeScript + Vite
-- `server`: Express + TypeScript
+- `server`: Express + TypeScript + Socket.IO signaling
+
+## Features
+
+- Join a room from the lobby
+- Automatic call setup when participants are present
+- WebRTC peer connection with offer/answer + renegotiation
+- Audio and video toggle controls
+- End call flow with media cleanup
+- Meet-style room UI (main remote stage + local self preview)
+
+## Tech Stack
+
+- Frontend: React, TypeScript, TanStack Router
+- Realtime signaling: Socket.IO
+- Media transport: WebRTC (`RTCPeerConnection`)
+- Backend: Node.js, Express, TypeScript
 
 ## Project Structure
 
-- `client/`
-- `server/`
+- `client/` - React app and WebRTC UI
+- `server/` - Express + Socket.IO signaling server
 
 ## Getting Started
 
-1. Install dependencies from root:
+1. Install dependencies:
 
 ```bash
 npm install
 ```
 
-2. Run both apps in development mode:
+2. Start client and server together:
 
 ```bash
 npm run dev
 ```
 
+3. Open the app:
+
 - Client: `http://localhost:5173`
 - Server: `http://localhost:4000`
 
-The client calls `GET /api/health` on the server and displays the response.
+## How to Test Locally
+
+1. Open the app in two separate browser windows (or two devices).
+2. Join the same room from both users.
+3. Allow camera/microphone permissions.
+4. Verify:
+   - both local and remote video are visible
+   - mic/camera toggle works
+   - end call stops media and resets room state
