@@ -5,6 +5,7 @@ import{
     createRootRoute
 } from '@tanstack/react-router';
 import LobbyScreen from '../screens/Lobby';
+import RoomPage from '../screens/Room';
 
 // 1. Root route (this replaces App wrapper)
 const rootRoute = createRootRoute({
@@ -18,8 +19,14 @@ const homeRoute = createRoute({
     component: LobbyScreen,
 })
 
+
+const roomRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/room/$roomId',
+    component: RoomPage
+})
 //3. Build route tree
-const routeTree = rootRoute.addChildren([homeRoute]);
+const routeTree = rootRoute.addChildren([homeRoute, roomRoute]);
 
 //4. Create router
 export const router = createRouter({

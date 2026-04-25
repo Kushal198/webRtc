@@ -1,14 +1,34 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
+import { useSocket } from "../src/context/SocketProvider";
+import { useNavigate } from "@tanstack/react-router";
 
 const LobbyScreen = () => {
     const [email, setEmail] = useState<string>('');
     const [room, setRoom] = useState<string>('');
 
+    const socket = useSocket();
+    const navigate = useNavigate();
+
     const handleSubmitForm = useCallback((e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        console.log({room, email})
-    },[room, email])
+        socket?.emit('room:join', {email, room})
+    },[room, email, socket])
 
+    const handleJoinRoom = useCallback((data:{email:string, room:string}) => {
+        const {email, room} = data;
+        navigate({
+            to: '/room/$roomId',
+            params: { roomId: room },
+        });
+        console.log(email, room)
+    },[])
+
+    useEffect(() => {
+        socket?.on("room:join", handleJoinRoom);
+        return () => {
+            socket?.off("room:join", handleJoinRoom);
+        }
+    },[])
     
     return (
         <div className="lobby-container">
